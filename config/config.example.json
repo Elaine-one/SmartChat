@@ -24,29 +24,6 @@
         "generating_watchdog_timeout": 5.0,
         "concise_by_default": true
     },
-    "auto_model_select": true,
-    "emotion_detection": {
-        "enabled": true,
-        "keywords": {
-            "positive": ["开心", "高兴", "快乐", "满意", "感谢", "赞", "棒", "好"],
-            "negative": ["失望", "生气", "伤心", "悲伤", "沮丧", "郁闷", "难过", "烦"],
-            "neutral": ["可以", "还行", "一般", "凑合", "ok", "OK"]
-        }
-    },
-    "voice_interaction": {
-        "enabled": true,
-        "tts_api": "http://localhost:5500/api/tts",
-        "stt_api": "http://localhost:5500/api/stt",
-        "voice_id": "zh-CN-XiaoxiaoNeural",
-        "speed": 1.0,
-        "pitch": 1.0
-    },
-    "multimodal": {
-        "enabled": true,
-        "image_processor_api": "http://localhost:5500/api/vision",
-        "max_image_size": 1024,
-        "supported_formats": ["jpg", "jpeg", "png", "webp"]
-    },
     "document_processing": {
         "enabled": true,
         "vision_model": "granite3.2-vision:latest",
@@ -84,21 +61,27 @@
             "description": "支持图像和文档分析的多模态模型",
             "max_tokens": 4096,
             "context_window": 8192,
-            "priority": 4,
-            "multimodal": true
+            "priority": 4
         }
     },
-    "model_selection_algorithm": {
+    "agent": {
+        "max_iterations": 20,
+        "max_execution_time": 180,
+        "early_stopping_method": "generate",
+        "handle_parsing_errors": "输出格式不符合要求，请严格遵循 Thought/Action/Action Input/Observation/Final Answer 格式。",
+        "verbose": true
+    },
+    "search": {
+        "provider": "bing_lite",
+        "timeout": 15,
+        "count": 8
+    },
+    "auth": {
         "enabled": true,
-        "features": ["message_length", "complexity", "language"],
-        "weights": {
-            "message_length": 0.3,
-            "complexity": 0.5,
-            "language": 0.2
-        },
-        "thresholds": {
-            "long_message": 500,
-            "high_complexity": 0.7
-        }
+        "default_user": "admin",
+        "default_password": "admin"
+    },
+    "telemetry": {
+        "disable_chromadb_telemetry": true
     }
-} 
+}
