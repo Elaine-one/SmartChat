@@ -52,4 +52,6 @@ venv/
 env/
 ENV/
 .venv
-docs/
+docs/*
+!docs/usage.md
+!docs/architecture.md
