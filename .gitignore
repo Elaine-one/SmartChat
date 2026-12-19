@@ -55,3 +55,7 @@ ENV/
 docs/*
 !docs/usage.md
 !docs/architecture.md
+!docs/assets/
+docs/assets/*
+!docs/assets/cover.png
+!docs/assets/interface.jpg

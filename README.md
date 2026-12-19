@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/cover.png" alt="SmartChat：聊天、文档与检索" width="100%">
+</p>
+
 <h1 align="center">SmartChat</h1>
 
 <p align="center">基于 Chainlit 的聊天与文档问答应用。</p>
@@ -10,6 +14,7 @@
 
 <p align="center">
   <a href="#快速开始">快速开始</a> ·
+  <a href="#界面预览">界面预览</a> ·
   <a href="docs/usage.md">配置与使用</a> ·
   <a href="docs/architecture.md">架构说明</a>
 </p>
@@ -101,6 +106,12 @@ ollama pull qwen2.5:3b
 2. 直接发送消息；启用 Agent 后，可由模型选择工具完成任务。
 3. 上传文档后提问。需要跨会话检索时，启用「上传文件写入知识库」。
 4. 通过历史记录恢复会话，或在设置中管理向量库和历史数据。
+
+## 界面预览
+
+[![SmartChat 实际运行的模型与文档设置面板](docs/assets/interface.jpg)](docs/assets/interface.jpg)
+
+使用独立演示账号启动应用后截取的设置面板，展示模型选择、文档索引、生成参数与 Agent 开关。点击截图可查看原图。
 
 ## 文档
 
